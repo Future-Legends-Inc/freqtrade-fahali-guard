@@ -56,7 +56,7 @@ The log says why. After a no, the guard waits 15 minutes before it asks about th
 
 Expect refusals. When coins fall together, Fahali can refuse most of them at once, and a yes with limits is common. It also refuses when many callers ask about the same coin within 15 minutes.
 
-Fahali also emails the owner of an ordinary key about refused orders. While a refusal lasts, that can be an email every 15 minutes for each pair. A trial key sends none.
+Fahali also emails the owner of an ordinary key about refused orders, at most once a day. In a workspace with a Risk Officer, that person hears about each new refused order instead. A trial key sends none.
 
 ## What it does not do
 
