@@ -1,0 +1,266 @@
+{
+ "about": "Answers of Fahali's clearance server, recorded on 25 December 2026 from a test copy of the live version and shortened. Not written by hand.",
+ "answers": {
+  "clear": {
+   "status": 200,
+   "body": {
+    "status": "ok",
+    "payload": {
+     "iss": "https://mcp.fahaliai.com",
+     "jti": "frct_01MAPVD8G1ZPHBVQFZZBFPTX8J",
+     "hitl": {
+      "required": false,
+      "checkpoint_id": null
+     }
+    },
+    "clearance": {
+     "verdict": "CLEAR",
+     "constraints": null,
+     "regime": "TRENDING",
+     "contagion_tier": "LOW"
+    },
+    "reasons": [
+     {
+      "code": "POLICY_AND_REGIME_CLEAR",
+      "detail": "Intent satisfies signed policy bounds and active regime telemetry."
+     }
+    ],
+    "compliantEnvelope": {
+     "canSelfRemediateByResizing": false,
+     "remediationAction": "PROCEED_WITH_SIGNED_FRCT",
+     "maxPermittedNotionalUsd": 5000,
+     "maxPermittedSlippageBps": 250,
+     "requiredExecutionStyle": "ANY",
+     "minTwapMinutes": 0
+    },
+    "jws": "signature-left-out",
+    "sandbox": null
+   }
+  },
+  "pass_used": {
+   "status": 200,
+   "body": {
+    "allowed": true,
+    "decision": "ALLOW_EXECUTION",
+    "failureCode": null
+   }
+  },
+  "clear_with_limits": {
+   "status": 200,
+   "body": {
+    "status": "ok",
+    "payload": {
+     "iss": "https://mcp.fahaliai.com/sandbox",
+     "jti": "frct_01MAPVD8YHESYHRJK9G7S6820G",
+     "hitl": {
+      "required": false,
+      "checkpoint_id": null
+     }
+    },
+    "clearance": {
+     "verdict": "CLEAR_WITH_CONSTRAINTS",
+     "constraints": {
+      "max_notional_override_usd": 2500,
+      "execution_style": "TWAP_ONLY",
+      "min_twap_minutes": 15
+     },
+     "regime": "ELEVATED_STRESS",
+     "contagion_tier": "MODERATE"
+    },
+    "reasons": [
+     {
+      "code": "STRESSED_REGIME_EXECUTION_CAP",
+      "detail": "Regime ELEVATED_STRESS requires notional haircut (50%) and TWAP_ONLY execution."
+     },
+     {
+      "code": "MODERATE_CONTAGION_THROTTLE",
+      "detail": "Moderate tail-dependence contagion triggers TWAP_ONLY throttling."
+     }
+    ],
+    "compliantEnvelope": {
+     "canSelfRemediateByResizing": false,
+     "remediationAction": "PROCEED_WITH_CONSTRAINTS_AND_SIGNED_FRCT",
+     "maxPermittedNotionalUsd": 2500,
+     "maxPermittedSlippageBps": 250,
+     "requiredExecutionStyle": "TWAP_ONLY",
+     "minTwapMinutes": 15
+    },
+    "jws": "signature-left-out",
+    "sandbox": {
+     "isolated": true
+    }
+   }
+  },
+  "blocked": {
+   "status": 200,
+   "body": {
+    "status": "ok",
+    "payload": {
+     "iss": "https://mcp.fahaliai.com/sandbox",
+     "jti": "frct_01MAPVD95YDPZWW4EJ40RT8CY4",
+     "hitl": {
+      "required": true,
+      "checkpoint_id": "hitl_d488d3279127"
+     }
+    },
+    "clearance": {
+     "verdict": "BLOCK_ESCALATE",
+     "constraints": null,
+     "regime": "CONTAGION_ALERT",
+     "contagion_tier": "EXTREME"
+    },
+    "reasons": [
+     {
+      "code": "BLOCKED_REGIME",
+      "detail": "Active regime CONTAGION_ALERT is listed in policy.blocked_regimes."
+     },
+     {
+      "code": "CONTAGION_THRESHOLD_BREACH",
+      "detail": "Measured contagion tier EXTREME exceeds policy ceiling MODERATE."
+     },
+     {
+      "code": "CRITICAL_OPPOSING_RISK_VERDICT",
+      "detail": "Canonical verdict flagged a critical opposing risk skew against the requested trade side."
+     }
+    ],
+    "compliantEnvelope": {
+     "canSelfRemediateByResizing": false,
+     "remediationAction": "ESCALATE_TO_CRO_OR_ABORT",
+     "maxPermittedNotionalUsd": 0,
+     "maxPermittedSlippageBps": 250,
+     "requiredExecutionStyle": "TWAP_ONLY",
+     "minTwapMinutes": 15
+    },
+    "jws": "signature-left-out",
+    "sandbox": {
+     "isolated": true
+    }
+   }
+  },
+  "feeds_down": {
+   "status": 200,
+   "body": {
+    "status": "ok",
+    "payload": {
+     "iss": "https://mcp.fahaliai.com/sandbox",
+     "jti": "frct_01MAPVD96ETK8NDKHSVWFBCQXM",
+     "hitl": {
+      "required": true,
+      "checkpoint_id": "hitl_b55541ab53c8"
+     }
+    },
+    "clearance": {
+     "verdict": "BLOCK_ESCALATE",
+     "constraints": null,
+     "regime": "UNKNOWN",
+     "contagion_tier": "UNKNOWN"
+    },
+    "reasons": [
+     {
+      "code": "DEGRADED_TELEMETRY",
+      "detail": "Fail-closed policy triggered on degraded feeds: verdict, regime, contagion."
+     }
+    ],
+    "compliantEnvelope": {
+     "canSelfRemediateByResizing": false,
+     "remediationAction": "ESCALATE_TO_CRO_OR_ABORT",
+     "maxPermittedNotionalUsd": 0,
+     "maxPermittedSlippageBps": 250,
+     "requiredExecutionStyle": "TWAP_ONLY",
+     "minTwapMinutes": 15
+    },
+    "jws": "signature-left-out",
+    "sandbox": {
+     "isolated": true
+    }
+   }
+  },
+  "trial_key_clear": {
+   "status": 200,
+   "body": {
+    "status": "ok",
+    "payload": {
+     "iss": "https://mcp.fahaliai.com/sandbox",
+     "jti": "frct_01MAPVD96KXC3PV56HCM83HDG7",
+     "hitl": {
+      "required": false,
+      "checkpoint_id": null
+     }
+    },
+    "clearance": {
+     "verdict": "CLEAR",
+     "constraints": null,
+     "regime": "CALM",
+     "contagion_tier": "LOW"
+    },
+    "reasons": [
+     {
+      "code": "POLICY_AND_REGIME_CLEAR",
+      "detail": "Intent satisfies signed policy bounds and active regime telemetry."
+     }
+    ],
+    "compliantEnvelope": {
+     "canSelfRemediateByResizing": false,
+     "remediationAction": "PROCEED_WITH_SIGNED_FRCT",
+     "maxPermittedNotionalUsd": 5000,
+     "maxPermittedSlippageBps": 250,
+     "requiredExecutionStyle": "ANY",
+     "minTwapMinutes": 0
+    },
+    "jws": "signature-left-out",
+    "sandbox": {
+     "isolated": true
+    }
+   }
+  },
+  "over_the_firms_limit": {
+   "status": 200,
+   "body": {
+    "status": "ok",
+    "payload": {
+     "iss": "https://mcp.fahaliai.com",
+     "jti": "frct_01MAPVD96RFPNHPYMCAXM8WATG",
+     "hitl": {
+      "required": true,
+      "checkpoint_id": "hitl_1f082bb9f158"
+     }
+    },
+    "clearance": {
+     "verdict": "BLOCK_ESCALATE",
+     "constraints": null,
+     "regime": "TRENDING",
+     "contagion_tier": "LOW"
+    },
+    "reasons": [
+     {
+      "code": "POLICY_NOTIONAL_CAP_BREACH",
+      "detail": "Requested notional $5000 exceeds policy max_single_order_usd $1000."
+     }
+    ],
+    "compliantEnvelope": {
+     "canSelfRemediateByResizing": true,
+     "remediationAction": "RESIZE_AND_REISSUE",
+     "maxPermittedNotionalUsd": 1000,
+     "maxPermittedSlippageBps": 250,
+     "requiredExecutionStyle": "ANY",
+     "minTwapMinutes": 0
+    },
+    "jws": "signature-left-out",
+    "sandbox": null
+   }
+  },
+  "wrong_key": {
+   "status": 401,
+   "body": {
+    "error": "AUTH_INVALID",
+    "message": "The Fahali API key is invalid or has been revoked."
+   }
+  },
+  "what_the_old_freqtrade_bot_sent": {
+   "status": 400,
+   "body": {
+    "error": "venue is required"
+   }
+  }
+ }
+}
